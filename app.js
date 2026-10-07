@@ -10,7 +10,11 @@ const UsuarioEquipamento=require("./models/usuarioEquipamento");
 
 const app=express();
 
-app.engine("handlebars",engine());
+app.engine("handlebars",engine({
+helpers:{
+selected:(valorAtual,valorOpcao)=>valorAtual===valorOpcao?"selected":""
+}
+}));
 app.set("view engine","handlebars");
 
 app.use(express.urlencoded({extended:true}));
@@ -118,7 +122,7 @@ console.log(erro);
 
 app.get("/",(req,res)=>{
 
-res.render("home");
+res.render("home",{title:"Início"});
 
 });
 
@@ -146,6 +150,8 @@ order:[
 });
 
 res.render("eletrodomesticos",{
+
+title:"Equipamentos",
 
 equipamentos:equipamentos.map(e=>e.get({plain:true})),
 
@@ -221,6 +227,8 @@ req.params.id
 );
 
 res.render("eletrodomesticos",{
+
+title:"Editar equipamento",
 
 equipamentos:equipamentos.map(e=>e.get({plain:true})),
 
@@ -329,6 +337,8 @@ order:[
 
 res.render("ocultos",{
 
+title:"Equipamentos ocultos",
+
 equipamentos:equipamentos.map(e=>e.get({plain:true}))
 
 });
@@ -406,6 +416,8 @@ required:false
 });
 
 res.render("equipamentos",{
+
+title:"Meus equipamentos",
 
 equipamentos
 
